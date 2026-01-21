@@ -32,12 +32,8 @@ export default function LombaDetailPage() {
     // Form state
     const [formData, setFormData] = useState({
         nama_lengkap: '',
-        email: '',
         no_hp: '',
         instansi: '',
-        kategori_peserta: 'umum',
-        alamat: '',
-        tanggal_lahir: '',
     });
 
     const [errors, setErrors] = useState<Record<string, string>>({});
@@ -77,11 +73,7 @@ export default function LombaDetailPage() {
             newErrors.nama_lengkap = 'Nama lengkap wajib diisi';
         }
 
-        if (!formData.email.trim()) {
-            newErrors.email = 'Email wajib diisi';
-        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-            newErrors.email = 'Format email tidak valid';
-        }
+
 
         if (!formData.no_hp.trim()) {
             newErrors.no_hp = 'Nomor HP wajib diisi';
@@ -191,14 +183,28 @@ export default function LombaDetailPage() {
                         {/* Left Column - Lomba Detail */}
                         <div className="lg:col-span-2 space-y-6">
                             {/* Hero Image */}
-                            <div className="relative h-64 md:h-96 rounded-3xl overflow-hidden glass animate-fade-in">
-                                <div className="absolute inset-0 gradient-bg opacity-80"></div>
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                    <Trophy className="w-32 h-32 text-white opacity-50" />
-                                </div>
-                                <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/60 to-transparent">
-                                    <div className="badge-info mb-3">{lomba.kategori}</div>
-                                    <h1 className="text-3xl md:text-5xl font-bold text-white">{lomba.nama}</h1>
+                            <div className="relative h-64 md:h-96 rounded-3xl overflow-hidden glass animate-fade-in group">
+                                {lomba.gambar_url ? (
+                                    <>
+                                        <img
+                                            src={lomba.gambar_url}
+                                            alt={lomba.nama}
+                                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                                    </>
+                                ) : (
+                                    <>
+                                        <div className="absolute inset-0 gradient-bg opacity-80"></div>
+                                        <div className="absolute inset-0 flex items-center justify-center">
+                                            <Trophy className="w-32 h-32 text-white opacity-50" />
+                                        </div>
+                                        <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                    </>
+                                )}
+                                <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+                                    <div className="badge-info mb-3 backdrop-blur-sm bg-white/20 border-white/30 text-white">{lomba.kategori}</div>
+                                    <h1 className="text-3xl md:text-5xl font-bold text-white drop-shadow-md">{lomba.nama}</h1>
                                 </div>
                             </div>
 
@@ -275,7 +281,7 @@ export default function LombaDetailPage() {
                                 ) : (
                                     <form onSubmit={handleSubmit} className="space-y-4">
                                         <FormInput
-                                            label="Nama Lengkap"
+                                            label="Nama Lengkap / Nama Tim"
                                             name="nama_lengkap"
                                             type="text"
                                             value={formData.nama_lengkap}
@@ -284,15 +290,7 @@ export default function LombaDetailPage() {
                                             required
                                         />
 
-                                        <FormInput
-                                            label="Email"
-                                            name="email"
-                                            type="email"
-                                            value={formData.email}
-                                            onChange={handleInputChange}
-                                            error={errors.email}
-                                            required
-                                        />
+
 
                                         <FormInput
                                             label="Nomor HP"
@@ -313,43 +311,7 @@ export default function LombaDetailPage() {
                                             onChange={handleInputChange}
                                         />
 
-                                        <div>
-                                            <label className="block text-sm font-semibold text-gray-700 mb-2">
-                                                Kategori Peserta <span className="text-red-500">*</span>
-                                            </label>
-                                            <select
-                                                name="kategori_peserta"
-                                                value={formData.kategori_peserta}
-                                                onChange={handleInputChange}
-                                                className="select"
-                                                required
-                                            >
-                                                <option value="umum">Umum</option>
-                                                <option value="pelajar">Pelajar</option>
-                                                <option value="mahasiswa">Mahasiswa</option>
-                                                <option value="pegawai">Pegawai RSMS</option>
-                                            </select>
-                                        </div>
 
-                                        <FormInput
-                                            label="Tanggal Lahir"
-                                            name="tanggal_lahir"
-                                            type="date"
-                                            value={formData.tanggal_lahir}
-                                            onChange={handleInputChange}
-                                        />
-
-                                        <div>
-                                            <label className="block text-sm font-semibold text-gray-700 mb-2">Alamat</label>
-                                            <textarea
-                                                name="alamat"
-                                                value={formData.alamat}
-                                                onChange={handleInputChange}
-                                                className="textarea"
-                                                rows={3}
-                                                placeholder="Alamat lengkap Anda"
-                                            />
-                                        </div>
 
                                         <button
                                             type="submit"
@@ -471,7 +433,7 @@ Ketentuan:
 - Mengisi formulir registrasi
 - Membayar biaya pendaftaran Rp 50.000`,
             hadiah: 'Juara 1: Rp 5.000.000 + Sertifikat + Trophy, Juara 2: Rp 3.000.000 + Sertifikat, Juara 3: Rp 2.000.000 + Sertifikat',
-            kontak_person: '087765315859',
+            kontak_person: '085337676068',
             status: 'aktif',
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),
@@ -499,7 +461,7 @@ Ketentuan:
 - Mengisi formulir registrasi
 - GRATIS tanpa biaya pendaftaran`,
             hadiah: 'Juara 1: Rp 7.000.000 + Sertifikat + Trophy, Juara 2: Rp 5.000.000 + Sertifikat, Juara 3: Rp 3.000.000 + Sertifikat',
-            kontak_person: '087765315859',
+            kontak_person: '085337676068',
             status: 'aktif',
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),

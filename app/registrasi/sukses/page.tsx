@@ -29,24 +29,7 @@ export default function RegistrasiSuksesPage() {
                             Terima kasih telah mendaftar! Kami telah menerima pendaftaran Anda.
                         </p>
 
-                        {/* Info Box */}
-                        <div className="glass-green rounded-2xl p-6 mb-8 text-left">
-                            <h3 className="font-bold text-gray-800 mb-3">Langkah Selanjutnya:</h3>
-                            <ul className="space-y-2 text-gray-600">
-                                <li className="flex items-start space-x-2">
-                                    <span className="text-leaf-green-500 font-bold">1.</span>
-                                    <span>Cek email Anda untuk konfirmasi pendaftaran</span>
-                                </li>
-                                <li className="flex items-start space-x-2">
-                                    <span className="text-leaf-green-500 font-bold">2.</span>
-                                    <span>Tim kami akan menghubungi Anda dalam 1x24 jam</span>
-                                </li>
-                                <li className="flex items-start space-x-2">
-                                    <span className="text-leaf-green-500 font-bold">3.</span>
-                                    <span>Ikuti instruksi lebih lanjut yang dikirimkan via email/WhatsApp</span>
-                                </li>
-                            </ul>
-                        </div>
+
 
                         {/* Contact Info */}
                         <div className="glass-orange rounded-2xl p-6 mb-8">
@@ -56,7 +39,7 @@ export default function RegistrasiSuksesPage() {
                                     href="https://wa.me/6287765315859"
                                     className="text-orange-soft-600 font-bold hover:text-orange-soft-700 transition-colors"
                                 >
-                                    087765315859
+                                    085337676068
                                 </a>
                             </p>
                         </div>

@@ -165,11 +165,21 @@ function LombaCard({ lomba, index }: { lomba: Lomba; index: number }) {
             style={{ animationDelay: `${index * 100}ms` }}
         >
             {/* Image */}
-            <div className="relative h-48 rounded-xl overflow-hidden mb-4">
-                <div className="absolute inset-0 gradient-bg opacity-80"></div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                    <Trophy className="w-20 h-20 text-white opacity-50" />
-                </div>
+            <div className="relative h-48 rounded-xl overflow-hidden mb-4 bg-gray-100">
+                {lomba.gambar_url ? (
+                    <img
+                        src={lomba.gambar_url}
+                        alt={lomba.nama}
+                        className="w-full h-full object-contain bg-gray-50 transition-transform duration-500 group-hover:scale-105"
+                    />
+                ) : (
+                    <>
+                        <div className="absolute inset-0 gradient-bg opacity-80"></div>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                            <Trophy className="w-20 h-20 text-white opacity-50" />
+                        </div>
+                    </>
+                )}
                 {isDeadlineSoon && (
                     <div className="absolute top-4 right-4 badge-warning animate-pulse">
                         <Clock className="w-4 h-4 mr-1" />
@@ -242,7 +252,7 @@ const dummyLomba: Lomba[] = [
         biaya_pendaftaran: 50000,
         persyaratan: 'Terbuka untuk umum',
         hadiah: 'Juara 1: Rp 5.000.000, Juara 2: Rp 3.000.000, Juara 3: Rp 2.000.000',
-        kontak_person: '087765315859',
+        kontak_person: '085337676068',
         status: 'aktif',
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
@@ -259,7 +269,7 @@ const dummyLomba: Lomba[] = [
         biaya_pendaftaran: 0,
         persyaratan: 'Mahasiswa aktif',
         hadiah: 'Juara 1: Rp 7.000.000, Juara 2: Rp 5.000.000, Juara 3: Rp 3.000.000',
-        kontak_person: '087765315859',
+        kontak_person: '085337676068',
         status: 'aktif',
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),

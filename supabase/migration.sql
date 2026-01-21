@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS registrasi (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   lomba_id UUID REFERENCES lomba(id) ON DELETE CASCADE,
   nama_lengkap VARCHAR(255) NOT NULL,
-  email VARCHAR(255) NOT NULL,
+  email VARCHAR(255),
   no_hp VARCHAR(20) NOT NULL,
   instansi VARCHAR(255),
   kategori_peserta VARCHAR(100),
@@ -59,17 +59,22 @@ ALTER TABLE registrasi ENABLE ROW LEVEL SECURITY;
 -- Policy: Public can view active lomba
 DROP POLICY IF EXISTS "Public can view active lomba" ON lomba;
 CREATE POLICY "Public can view active lomba" ON lomba
-  FOR SELECT USING (status = 'aktif');
+  FOR SELECT USING (true); -- Allow viewing all for dev
 
 -- Policy: Public can insert registrasi
 DROP POLICY IF EXISTS "Public can register" ON registrasi;
 CREATE POLICY "Public can register" ON registrasi
   FOR INSERT WITH CHECK (true);
 
+-- Policy: Public can view registrasi
+DROP POLICY IF EXISTS "Public can view registrasi" ON registrasi;
+CREATE POLICY "Public can view registrasi" ON registrasi
+  FOR SELECT USING (true); -- Allow viewing for participants page
+
 -- Policy: Admin can do everything on lomba (authenticated users)
 DROP POLICY IF EXISTS "Admin full access lomba" ON lomba;
 CREATE POLICY "Admin full access lomba" ON lomba
-  FOR ALL USING (auth.role() = 'authenticated');
+  FOR ALL USING (true); -- Allow all for dev (anon included)
 
 -- Policy: Admin can do everything on registrasi (authenticated users)
 DROP POLICY IF EXISTS "Admin full access registrasi" ON registrasi;
@@ -92,7 +97,7 @@ VALUES
   50000,
   E'- Terbuka untuk umum (minimal 17 tahun)\n- Memiliki KTP/Kartu Pelajar yang masih berlaku\n- Mengisi formulir registrasi\n- Membayar biaya pendaftaran Rp 50.000',
   'Juara 1: Rp 5.000.000 + Sertifikat + Trophy, Juara 2: Rp 3.000.000 + Sertifikat, Juara 3: Rp 2.000.000 + Sertifikat',
-  '087765315859',
+  '085337676068',
   'aktif'
 ),
 (
@@ -106,7 +111,7 @@ VALUES
   0,
   E'- Mahasiswa aktif S1/D3/D4\n- Melampirkan Kartu Mahasiswa yang masih berlaku\n- Mengisi formulir registrasi\n- GRATIS tanpa biaya pendaftaran',
   'Juara 1: Rp 7.000.000 + Sertifikat + Trophy, Juara 2: Rp 5.000.000 + Sertifikat, Juara 3: Rp 3.000.000 + Sertifikat',
-  '087765315859',
+  '085337676068',
   'aktif'
 ),
 (
@@ -120,7 +125,7 @@ VALUES
   25000,
   E'- Terbuka untuk umum\n- Memiliki KTP/Kartu Pelajar yang masih berlaku\n- Mengisi formulir registrasi\n- Membayar biaya pendaftaran Rp 25.000',
   'Juara 1: Rp 4.000.000 + Sertifikat + Trophy, Juara 2: Rp 2.500.000 + Sertifikat, Juara 3: Rp 1.500.000 + Sertifikat',
-  '087765315859',
+  '085337676068',
   'aktif'
 ),
 (
@@ -134,7 +139,7 @@ VALUES
   35000,
   E'- Terbuka untuk umum\n- Individu atau tim (maksimal 3 orang)\n- Mengisi formulir registrasi\n- Membayar biaya pendaftaran Rp 35.000',
   'Juara 1: Rp 6.000.000 + Sertifikat + Trophy, Juara 2: Rp 4.000.000 + Sertifikat, Juara 3: Rp 2.500.000 + Sertifikat',
-  '087765315859',
+  '085337676068',
   'aktif'
 ),
 (
@@ -148,7 +153,7 @@ VALUES
   0,
   E'- Pelajar SMA/SMK sederajat\n- Tim terdiri dari 3 orang\n- Dari sekolah yang sama\n- Melampirkan surat rekomendasi sekolah\n- GRATIS tanpa biaya pendaftaran',
   'Juara 1: Rp 8.000.000 + Sertifikat + Trophy, Juara 2: Rp 5.000.000 + Sertifikat, Juara 3: Rp 3.000.000 + Sertifikat',
-  '087765315859',
+  '085337676068',
   'aktif'
 );
 
@@ -181,3 +186,23 @@ FROM registrasi;
 -- You should see:
 -- - lomba: 5 rows (sample data)
 -- - registrasi: 0 rows (empty, will be filled by users)
+
+-- =====================================================
+-- 8. Storage Bucket for Lomba Images
+-- =====================================================
+INSERT INTO storage.buckets (id, name, public) 
+VALUES ('lomba-images', 'lomba-images', true)
+ON CONFLICT (id) DO NOTHING;
+
+-- Policy to allow public access to view images
+DROP POLICY IF EXISTS "Public Access" ON storage.objects;
+CREATE POLICY "Public Access" ON storage.objects FOR SELECT USING ( bucket_id = 'lomba-images' );
+
+-- Policy to allow public upload/update/delete (DEV MODE)
+DROP POLICY IF EXISTS "Public Upload" ON storage.objects;
+CREATE POLICY "Public Upload" ON storage.objects FOR INSERT WITH CHECK ( bucket_id = 'lomba-images' );
+DROP POLICY IF EXISTS "Public Update" ON storage.objects;
+CREATE POLICY "Public Update" ON storage.objects FOR UPDATE USING ( bucket_id = 'lomba-images' );
+DROP POLICY IF EXISTS "Public Delete" ON storage.objects;
+CREATE POLICY "Public Delete" ON storage.objects FOR DELETE USING ( bucket_id = 'lomba-images' );
+

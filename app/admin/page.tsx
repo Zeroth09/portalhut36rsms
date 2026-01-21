@@ -45,7 +45,9 @@ export default function AdminPage() {
                                         <ul className="space-y-2 text-sm text-gray-600">
                                             <li className="flex items-center space-x-2">
                                                 <Database className="w-4 h-4 text-leaf-green-500" />
-                                                <span>Manajemen Lomba & Kegiatan (CRUD)</span>
+                                                <Link href="/admin/lomba" className="hover:text-leaf-green-600 hover:underline">
+                                                    Manajemen Lomba & Kegiatan (CRUD)
+                                                </Link>
                                             </li>
                                             <li className="flex items-center space-x-2">
                                                 <Users className="w-4 h-4 text-orange-soft-500" />

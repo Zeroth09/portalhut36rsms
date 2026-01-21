@@ -21,10 +21,10 @@ export interface Registrasi {
     id: string;
     lomba_id: string;
     nama_lengkap: string;
-    email: string;
+    email?: string;
     no_hp: string;
     instansi?: string;
-    kategori_peserta: string;
+    kategori_peserta?: string;
     alamat?: string;
     tanggal_lahir?: string;
     file_persyaratan_url?: string;

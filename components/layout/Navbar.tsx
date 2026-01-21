@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { Menu, X, Calendar, Trophy, Users } from 'lucide-react';
@@ -16,11 +17,7 @@ export default function Navbar() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const navLinks = [
-        { href: '/', label: 'Beranda', icon: Calendar },
-        { href: '/lomba', label: 'Daftar Lomba', icon: Trophy },
-        { href: '/#tentang', label: 'Tentang', icon: Users },
-    ];
+
 
     return (
         <nav
@@ -31,8 +28,13 @@ export default function Navbar() {
                 <div className="flex items-center justify-between">
                     {/* Logo */}
                     <Link href="/" className="flex items-center space-x-3 group">
-                        <div className="w-12 h-12 rounded-full gradient-bg flex items-center justify-center text-white font-bold text-xl group-hover:scale-110 transition-transform duration-300">
-                            36
+                        <div className="relative w-12 h-12 group-hover:scale-110 transition-transform duration-300">
+                            <Image
+                                src="/logotransparent.png"
+                                alt="Logo HUT RSMS"
+                                fill
+                                className="object-contain"
+                            />
                         </div>
                         <div>
                             <h1 className="font-bold text-xl gradient-text">HUT RSMS</h1>
@@ -40,25 +42,7 @@ export default function Navbar() {
                         </div>
                     </Link>
 
-                    {/* Desktop Navigation */}
-                    <div className="hidden md:flex items-center space-x-8">
-                        {navLinks.map((link) => {
-                            const Icon = link.icon;
-                            return (
-                                <Link
-                                    key={link.href}
-                                    href={link.href}
-                                    className="flex items-center space-x-2 text-gray-700 hover:text-baby-pink-500 transition-colors duration-200 group"
-                                >
-                                    <Icon className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                                    <span className="font-medium">{link.label}</span>
-                                </Link>
-                            );
-                        })}
-                        <Link href="/admin" className="btn-primary">
-                            Admin Login
-                        </Link>
-                    </div>
+
 
                     {/* Mobile Menu Button */}
                     <button
@@ -73,34 +57,7 @@ export default function Navbar() {
                     </button>
                 </div>
 
-                {/* Mobile Menu */}
-                {isMobileMenuOpen && (
-                    <div className="md:hidden mt-4 glass rounded-2xl p-4 animate-slide-down">
-                        <div className="flex flex-col space-y-3">
-                            {navLinks.map((link) => {
-                                const Icon = link.icon;
-                                return (
-                                    <Link
-                                        key={link.href}
-                                        href={link.href}
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                        className="flex items-center space-x-3 p-3 rounded-xl hover:bg-baby-pink-50 transition-colors"
-                                    >
-                                        <Icon className="w-5 h-5 text-baby-pink-500" />
-                                        <span className="font-medium text-gray-700">{link.label}</span>
-                                    </Link>
-                                );
-                            })}
-                            <Link
-                                href="/admin"
-                                onClick={() => setIsMobileMenuOpen(false)}
-                                className="btn-primary text-center"
-                            >
-                                Admin Login
-                            </Link>
-                        </div>
-                    </div>
-                )}
+
             </div>
         </nav>
     );
